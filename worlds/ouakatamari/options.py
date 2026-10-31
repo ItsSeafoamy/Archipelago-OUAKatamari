@@ -8,7 +8,9 @@ from .game_data import data
 
 class PlanetClear(Toggle):
     """
-    Determines if clearing levels gives the player Planets (up to 48 planets)
+    Determines if clearing levels gives the player Planets.
+
+    Up to 58 with Rolling LIVE Highlights, or up to 48 without.
     """
 
     display_name = "Level Clears Gives Planets?"
@@ -66,7 +68,9 @@ class PlanetRequirementCount(Range):
 
 class Cousins(DefaultOnToggle):
     """
-    Determines whether rolling up cousins will grant checks (up to 69 locations).
+    Determines whether rolling up cousins will grant checks.
+
+    Up to 75 locations with Rolling LIVE Highlights, or up to 69 without.
     """
 
     display_name = "Randomize Cousins"
@@ -74,7 +78,9 @@ class Cousins(DefaultOnToggle):
 
 class Presents(DefaultOnToggle):
     """
-    Determines whether rolling up presents will grant checks (up to 39 locations).
+    Determines whether rolling up presents will grant checks.
+
+    Up to 39 locations.
     """
 
     display_name = "Randomize Presents"
@@ -82,7 +88,9 @@ class Presents(DefaultOnToggle):
 
 class Crowns(DefaultOnToggle):
     """
-    Determines whether rolling up crowns will grant checks (up to 141 locations).
+    Determines whether rolling up crowns will grant checks.
+
+    Up to 141 locations.
     """
 
     display_name = "Randomize Crowns"
@@ -91,7 +99,9 @@ class Crowns(DefaultOnToggle):
 class Meteors(Toggle):
     """
     Determines whether clearing As Large As Possible and As Fast As Possible levels fast enough to earn a meteor
-    will grant checks (up to 10 locations).
+    will grant checks.
+
+    Up to 10 locations.
     """
 
     display_name = "Meteor Checks"
@@ -112,7 +122,7 @@ class StartingLevels(Range):
 
     display_name = "Starting Level Count"
     range_start = 1
-    range_end = 47
+    range_end = 57
     default = 5
 
 
@@ -127,8 +137,8 @@ class ExcludeLevels(OptionSet):
 
 class RollingLiveHighlights(Toggle):
     """
-    Adds the levels and cousins from the DLC Rolling LIVE Highlights
-    This requires the player to have purchased Rolling LIVE Highlights
+    Adds the levels and cousins from the DLC Rolling LIVE Highlights.
+    This requires the player to have purchased Rolling LIVE Highlights.
     """
 
     display_name = "Enable Rolling LIVE Highlights"
@@ -157,7 +167,7 @@ class CollectionsanityMilestones(Range):
 
     display_name = "Milestones"
     range_start = 1
-    range_end = 3637
+    range_end = 4292
     default = 100
 
 
@@ -170,7 +180,7 @@ class CollectionsanityOutOfLogic(Range):
 
     display_name = "Out of Logic"
     range_start = 0
-    range_end = 3636
+    range_end = 4291
     default = 100
 
 
