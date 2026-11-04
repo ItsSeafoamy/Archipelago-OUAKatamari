@@ -148,7 +148,7 @@ class Collectionsanity(Choice):
     """
     Adds checks for rolling up objects in the collection.
 
-    Individual: Grants a check for every individual unique object in the collection. E.g. Collectionsanity: Tomato
+    Individual: Grants a check for an amount of unique objects in the collection. E.g. Collectionsanity: Tomato
     Milestones: Grants a check for every x amount of unique objects rolled up. E.g. Collectionsanity: 100 objects
     """
 
@@ -159,9 +159,23 @@ class Collectionsanity(Choice):
     default = option_disabled
 
 
+class CollectionsanityIndividualChecks(Range):
+    """
+    The number of different unique objects that will grant a check the first time it's rolled up.
+
+    Only used when Collectionsanity is 'individual'.
+    """
+
+    display_name = "Individual Checks"
+    range_start = 1
+    range_end = 4292
+    default = 100
+
+
 class CollectionsanityMilestones(Range):
     """
     How many unique objects must be rolled up before granting a check.
+
     Only used when Collectionsanity is 'milestones'.
     """
 
@@ -175,26 +189,26 @@ class CollectionsanityOutOfLogic(Range):
     """
     How many unique objects that are possible to roll up are considered out of logic.
     e.g. If you can roll up 100 unique objects, but set this value to 20, 80 will be considered in logic.
+
     Only used when Collectionsanity is 'milestones'.
     """
 
-    display_name = "Out of Logic"
+    display_name = "Milestones: Out of Logic"
     range_start = 0
     range_end = 4291
-    default = 100
+    default = 250
 
 
 class CollectionsanityLocalFill(Range):
     """
     The percentage of collectionsanity checks that will be forced to have a local junk item.
-    Recommended to keep high when using individual mode or a very low milestone such as 1.
-    Recommended to turn down when using higher milestones.
+    Recommended to turn up when using a high number of Individual Checks or a low Milestones setting.
     """
 
     display_name = "Local Fill Percentage"
     range_start = 0
     range_end = 100
-    default = 90
+    default = 10
 
 
 class CollectionsanityCowbearLogic(Choice):
@@ -372,6 +386,7 @@ class OUAKatamariOptions(PerGameCommonOptions):
     exclude_levels: ExcludeLevels
     rolling_live_highlights: RollingLiveHighlights
     collectionsanity: Collectionsanity
+    collectionsanity_individual_checks: CollectionsanityIndividualChecks
     collectionsanity_milestones: CollectionsanityMilestones
     collectionsanity_out_of_logic: CollectionsanityOutOfLogic
     collectionsanity_local_fill: CollectionsanityLocalFill
@@ -394,7 +409,8 @@ option_groups = [
     OptionGroup(
         "Collectionsanity Options",
         [
-            Collectionsanity, CollectionsanityMilestones, CollectionsanityOutOfLogic, CollectionsanityLocalFill,
+            Collectionsanity, CollectionsanityIndividualChecks,
+            CollectionsanityMilestones, CollectionsanityOutOfLogic, CollectionsanityLocalFill,
             CollectionsanityCowbearLogic
         ],
     ),

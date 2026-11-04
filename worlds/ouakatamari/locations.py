@@ -120,8 +120,20 @@ def create_locations(world: OUAKatamariWorld) -> None:
         region = world.get_region("Menu")
         collectionsanity_locations = []
 
+        # shuffle objects order in individual mode for easy sampling
+        # unnecessary for milestones so lets not waste effort randomizing there
+        if world.options.collectionsanity.value == Collectionsanity.option_individual:
+            collectionsanity_objects = list(collectionsanity_data.object_data.items())
+            world.random.shuffle(collectionsanity_objects)
+        else:
+            collectionsanity_objects = collectionsanity_data.object_data.items()
+
         required = 0
-        for object_name, object_data in collectionsanity_data.object_data.items():
+        for object_name, object_data in collectionsanity_objects:
+            if (world.options.collectionsanity.value == Collectionsanity.option_individual
+                    and world.options.collectionsanity_individual_checks.value <= len(collectionsanity_locations)):
+                break
+
             levels = []
             for level_name in object_data["levels"]:
                 if level_name not in world.included_levels: continue
