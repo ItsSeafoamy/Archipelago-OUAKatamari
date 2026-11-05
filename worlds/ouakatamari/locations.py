@@ -131,7 +131,9 @@ def create_locations(world: OUAKatamariWorld) -> None:
         required = 0
         for object_name, object_data in collectionsanity_objects:
             if (world.options.collectionsanity.value == Collectionsanity.option_individual
-                    and world.options.collectionsanity_individual_checks.value <= len(collectionsanity_locations)):
+                    and world.options.collectionsanity_individual_checks.value <= len(collectionsanity_locations)
+                    and not getattr(world.multiworld, "generation_is_fake", False)
+            ):
                 break
 
             levels = []
