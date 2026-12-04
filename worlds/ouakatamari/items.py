@@ -115,8 +115,8 @@ def create_all_items(world: OUAKatamariWorld) -> None:
         starting_cousins.append(cousins.pop())
         cosmetics.extend(cousins)
 
-    number_of_levels = len(itempool)
-    number_of_unfilled_locations = len(world.multiworld.get_unfilled_locations(world.player)) - number_of_levels
+    number_of_items = len(itempool)
+    number_of_unfilled_locations = len(world.multiworld.get_unfilled_locations(world.player)) - number_of_items
 
     if world.options.planet_shuffle.value > number_of_unfilled_locations:
         world.options.planet_shuffle.value = number_of_unfilled_locations
@@ -127,7 +127,8 @@ def create_all_items(world: OUAKatamariWorld) -> None:
     number_of_unfilled_locations -= number_of_planets
     world.number_of_planets = number_of_planets
     if world.options.planet_clear:
-        world.number_of_planets += number_of_levels
+        world.number_of_planets += number_of_items
+        world.number_of_planets += len(starting_levels)
 
     # create cousin & present items
     world.random.shuffle(cosmetics)
