@@ -60,7 +60,7 @@ def create_item(world: OUAKatamariWorld, name: str) -> OUAKatamariItem:
         classification = ItemClassification.filler
     # planets (progression)
     elif game_data.PLANET_OFFSET <= id < game_data.FILLER_OFFSET:
-        classification = ItemClassification.progression
+        classification = ItemClassification.progression_deprioritized_skip_balancing
     # junk (filler)
     elif game_data.FILLER_OFFSET <= id < game_data.FREEBIE_OFFSET:
         classification = ItemClassification.filler
